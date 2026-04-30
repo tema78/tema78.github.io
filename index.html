@@ -2,194 +2,220 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Auto Showroom Pro</title>
+<title>Premium Auto Showroom</title>
 
 <style>
 body {
   margin: 0;
   font-family: Arial;
-  background: #0b0c10;
+  background: #0a0a0a;
   color: white;
-  scroll-snap-type: y mandatory;
-  overflow-y: scroll;
 }
 
-/* 🌌 soft premium background */
-body::before {
-  content: "";
-  position: fixed;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle at 20% 20%, #4f8cff22, transparent 40%),
-              radial-gradient(circle at 80% 80%, #ff4f4f22, transparent 40%),
-              #0b0c10;
-  animation: move 15s infinite linear;
-  z-index: -1;
+/* HEADER */
+header {
+  padding: 15px;
+  text-align: center;
+  border-bottom: 1px solid #222;
 }
 
-@keyframes move {
-  0% {transform: translate(0,0);}
-  50% {transform: translate(-5%,-5%);}
-  100% {transform: translate(0,0);}
+h1 {
+  color: #ffd000;
 }
 
-/* 🚗 full screen car section */
-.section {
-  height: 100vh;
-  scroll-snap-align: start;
+/* FILTER */
+.filters {
   display: flex;
   justify-content: center;
-  align-items: center;
+  gap: 10px;
+  margin: 10px;
 }
 
-/* glass card */
-.card {
-  width: 360px;
-  padding: 20px;
-  border-radius: 20px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.1);
-  backdrop-filter: blur(15px);
-  text-align: center;
+.filter-btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #333;
+  background: #111;
+  color: white;
+  cursor: pointer;
   transition: 0.3s;
 }
 
+.filter-btn:hover {
+  border-color: #ffd000;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap: 15px;
+  padding: 20px;
+}
+
+/* CARD ANIMATION */
+.card {
+  background: #111;
+  border-radius: 15px;
+  padding: 10px;
+  border: 1px solid #222;
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  transition: 0.5s;
+}
+
+.card.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
 .card:hover {
-  transform: scale(1.03);
-  border-color: #4f8cff;
+  transform: scale(1.05);
+  border-color: #ffd000;
 }
 
 img {
   width: 100%;
-  border-radius: 15px;
-  margin-bottom: 10px;
-  transition: 0.4s;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
-h1 {
-  margin: 10px 0;
-  font-size: 20px;
-  color: #ffffff;
-}
-
-.price {
-  color: #4f8cff;
-  font-weight: bold;
-}
-
-/* buttons */
+/* BUTTON */
 button {
   width: 100%;
   padding: 10px;
-  margin-top: 8px;
+  margin-top: 6px;
   border: none;
-  border-radius: 12px;
+  border-radius: 10px;
   cursor: pointer;
-  font-weight: bold;
-  transition: 0.2s;
 }
 
 .buy {
-  background: #4f8cff;
-  color: white;
+  background: #ffd000;
 }
 
-.buy:hover {
-  background: #2f6fff;
+/* SOUND BUTTON FEEL */
+.card:active {
+  transform: scale(0.98);
 }
 
-.tg {
-  background: #1a1a1a;
-  color: white;
-  border: 1px solid #333;
-}
-
-.paypal {
-  background: #00a2ff;
-  color: white;
-}
-
-/* cart */
+/* CART */
 .cart {
   position: fixed;
   top: 15px;
   right: 15px;
-  background: rgba(0,0,0,0.7);
-  border: 1px solid #4f8cff;
+  background: #111;
+  border: 1px solid #ffd000;
   padding: 10px;
-  border-radius: 12px;
-  z-index: 10;
+  border-radius: 10px;
 }
 </style>
 </head>
 
 <body>
 
+<header>
+  <h1>🚗 PREMIUM AUTO SHOWROOM</h1>
+</header>
+
 <div class="cart">
 🛒 <span id="count">0</span>
-<button onclick="checkout()">Order</button>
 </div>
 
-<!-- 🚗 BMW -->
-<div class="section">
-  <div class="card">
-    <img src="https://cdn.pixabay.com/photo/2017/03/27/14/56/bmw-2178939_1280.jpg">
-    <h1>BMW M5 Competition</h1>
-    <p class="price">$120,000</p>
-
-    <button class="buy" onclick="add('BMW M5')">Add to cart</button>
-    <button class="tg" onclick="tg()">Telegram</button>
-    <button class="paypal" onclick="paypal()">PayPal</button>
-  </div>
+<!-- FILTERS -->
+<div class="filters">
+  <button class="filter-btn" onclick="filter('all')">All</button>
+  <button class="filter-btn" onclick="filter('bmw')">BMW</button>
+  <button class="filter-btn" onclick="filter('merc')">Mercedes</button>
+  <button class="filter-btn" onclick="filter('audi')">Audi</button>
 </div>
 
-<!-- 🚗 Mercedes -->
-<div class="section">
-  <div class="card">
-    <img src="https://cdn.pixabay.com/photo/2018/05/08/08/44/mercedes-3387110_1280.jpg">
-    <h1>Mercedes AMG GT</h1>
-    <p class="price">$150,000</p>
+<!-- SOUND -->
+<audio id="engineSound"
+src="https://www.soundjay.com/misc/sounds/car-engine-start-1.mp3"></audio>
 
-    <button class="buy" onclick="add('Mercedes AMG GT')">Add to cart</button>
-    <button class="tg" onclick="tg()">Telegram</button>
-    <button class="paypal" onclick="paypal()">PayPal</button>
-  </div>
+<!-- CARS -->
+<div class="grid">
+
+<div class="card bmw" onclick="selectCar('BMW M5')">
+<img src="https://images.unsplash.com/photo-1555215695-3004980ad54e">
+<h3>BMW M5 Competition</h3>
+<button class="buy">Select</button>
 </div>
 
-<!-- 🚗 Audi -->
-<div class="section">
-  <div class="card">
-    <img src="https://cdn.pixabay.com/photo/2016/11/18/17/20/audi-1835519_1280.jpg">
-    <h1>Audi RS7 Sportback</h1>
-    <p class="price">$140,000</p>
+<div class="card merc" onclick="selectCar('Mercedes AMG GT')">
+<img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a">
+<h3>Mercedes AMG GT</h3>
+<button class="buy">Select</button>
+</div>
 
-    <button class="buy" onclick="add('Audi RS7')">Add to cart</button>
-    <button class="tg" onclick="tg()">Telegram</button>
-    <button class="paypal" onclick="paypal()">PayPal</button>
-  </div>
+<div class="card audi" onclick="selectCar('Audi RS7')">
+<img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6">
+<h3>Audi RS7</h3>
+<button class="buy">Select</button>
+</div>
+
+<div class="card bmw" onclick="selectCar('BMW X6')">
+<img src="https://images.unsplash.com/photo-1606152421802-db97b9c7a15b">
+<h3>BMW X6</h3>
+<button class="buy">Select</button>
+</div>
+
+<div class="card merc" onclick="selectCar('Mercedes G63')">
+<img src="https://images.unsplash.com/photo-1511910849309-0dffb8781d5a">
+<h3>Mercedes G63</h3>
+<button class="buy">Select</button>
+</div>
+
+<div class="card audi" onclick="selectCar('Audi Q8')">
+<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70">
+<h3>Audi Q8</h3>
+<button class="buy">Select</button>
+</div>
+
 </div>
 
 <script>
 
-let cart = [];
+let cart = 0;
 
-function add(item){
-  cart.push(item);
-  document.getElementById("count").innerText = cart.length;
+/* 🚗 engine sound */
+function playSound(){
+  let sound = document.getElementById("engineSound");
+  sound.currentTime = 0;
+  sound.play();
 }
 
-function tg(){
-  let text = "Order:%0A" + cart.join("%0A");
-  window.open("https://t.me/temanovikau?text=" + text, "_blank");
+/* 🚗 select car */
+function selectCar(name){
+  cart++;
+  document.getElementById("count").innerText = cart;
+
+  playSound(); // 🔊 sound on click
+
+  alert("Selected: " + name);
 }
 
-function paypal(){
-  window.open("https://www.paypal.com/checkoutnow", "_blank");
+/* 🔥 filter system */
+function filter(type){
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach((c)=>{
+    c.classList.remove("show");
+
+    if(type === "all" || c.classList.contains(type)){
+      setTimeout(()=> c.classList.add("show"), 100);
+    }
+  });
 }
 
-function checkout(){
-  tg();
-}
+/* 🔥 animation on load */
+window.onload = ()=>{
+  document.querySelectorAll(".card").forEach((c,i)=>{
+    setTimeout(()=> c.classList.add("show"), i*100);
+  });
+};
 
 </script>
 
