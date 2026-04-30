@@ -2,140 +2,172 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>3D Auto Catalog</title>
+<title>Auto Showroom Pro</title>
 
 <style>
 body {
   margin: 0;
   font-family: Arial;
-  background: #0a0a0a;
+  background: #0b0c10;
   color: white;
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
 }
 
-/* HEADER */
-header {
-  text-align: center;
+/* 🌌 soft premium background */
+body::before {
+  content: "";
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 20% 20%, #4f8cff22, transparent 40%),
+              radial-gradient(circle at 80% 80%, #ff4f4f22, transparent 40%),
+              #0b0c10;
+  animation: move 15s infinite linear;
+  z-index: -1;
+}
+
+@keyframes move {
+  0% {transform: translate(0,0);}
+  50% {transform: translate(-5%,-5%);}
+  100% {transform: translate(0,0);}
+}
+
+/* 🚗 full screen car section */
+.section {
+  height: 100vh;
+  scroll-snap-align: start;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* glass card */
+.card {
+  width: 360px;
   padding: 20px;
-  border-bottom: 1px solid #222;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(15px);
+  text-align: center;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.03);
+  border-color: #4f8cff;
+}
+
+img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 10px;
+  transition: 0.4s;
 }
 
 h1 {
-  color: #ffd000;
+  margin: 10px 0;
+  font-size: 20px;
+  color: #ffffff;
 }
 
-/* CART */
+.price {
+  color: #4f8cff;
+  font-weight: bold;
+}
+
+/* buttons */
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.buy {
+  background: #4f8cff;
+  color: white;
+}
+
+.buy:hover {
+  background: #2f6fff;
+}
+
+.tg {
+  background: #1a1a1a;
+  color: white;
+  border: 1px solid #333;
+}
+
+.paypal {
+  background: #00a2ff;
+  color: white;
+}
+
+/* cart */
 .cart {
   position: fixed;
   top: 15px;
   right: 15px;
-  background: #111;
-  border: 1px solid #ffd000;
+  background: rgba(0,0,0,0.7);
+  border: 1px solid #4f8cff;
   padding: 10px;
-  border-radius: 10px;
-  z-index: 10;
-}
-
-/* CATALOG */
-.container {
-  display: flex;
-  flex-direction: column;
-}
-
-/* FULL SCREEN CAR */
-.car {
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  scroll-snap-align: start;
-  border-bottom: 1px solid #222;
-}
-
-/* 3D box */
-.canvas {
-  width: 320px;
-  height: 240px;
-  background: #000;
   border-radius: 12px;
-  margin-bottom: 10px;
-}
-
-/* buttons */
-.btn {
-  padding: 10px;
-  margin: 5px;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.yellow { background:#ffd000; }
-.black { background:#111; color:white; border:1px solid #333; }
-.red { background:#ff3b3b; color:white; }
-.blue { background:#2b6cff; color:white; }
-
-.buy {
-  background:#ffd000;
-  width: 200px;
+  z-index: 10;
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<h1>🚗 3D Auto Catalog Pro</h1>
-<p>BMW • Mercedes • Audi • Porsche</p>
-</header>
-
 <div class="cart">
 🛒 <span id="count">0</span>
-<button onclick="checkout()">Telegram</button>
+<button onclick="checkout()">Order</button>
 </div>
 
-<div class="container">
+<!-- 🚗 BMW -->
+<div class="section">
+  <div class="card">
+    <img src="https://cdn.pixabay.com/photo/2017/03/27/14/56/bmw-2178939_1280.jpg">
+    <h1>BMW M5 Competition</h1>
+    <p class="price">$120,000</p>
 
-<!-- BMW -->
-<div class="car">
-  <div class="canvas" id="bmw"></div>
-  <h2>BMW M5 Competition</h2>
-
-  <button class="btn yellow" onclick="color('bmw',0xffd000)">Yellow</button>
-  <button class="btn black" onclick="color('bmw',0x111111)">Black</button>
-  <button class="btn blue" onclick="color('bmw',0x2b6cff)">Blue</button>
-
-  <button class="buy" onclick="add('BMW M5')">Add to cart</button>
+    <button class="buy" onclick="add('BMW M5')">Add to cart</button>
+    <button class="tg" onclick="tg()">Telegram</button>
+    <button class="paypal" onclick="paypal()">PayPal</button>
+  </div>
 </div>
 
-<!-- Mercedes -->
-<div class="car">
-  <div class="canvas" id="merc"></div>
-  <h2>Mercedes AMG GT</h2>
+<!-- 🚗 Mercedes -->
+<div class="section">
+  <div class="card">
+    <img src="https://cdn.pixabay.com/photo/2018/05/08/08/44/mercedes-3387110_1280.jpg">
+    <h1>Mercedes AMG GT</h1>
+    <p class="price">$150,000</p>
 
-  <button class="btn yellow" onclick="color('merc',0xffd000)">Yellow</button>
-  <button class="btn black" onclick="color('merc',0x222222)">Black</button>
-  <button class="btn red" onclick="color('merc',0xff3b3b)">Red</button>
-
-  <button class="buy" onclick="add('Mercedes AMG GT')">Add to cart</button>
+    <button class="buy" onclick="add('Mercedes AMG GT')">Add to cart</button>
+    <button class="tg" onclick="tg()">Telegram</button>
+    <button class="paypal" onclick="paypal()">PayPal</button>
+  </div>
 </div>
 
-<!-- Audi -->
-<div class="car">
-  <div class="canvas" id="audi"></div>
-  <h2>Audi RS7</h2>
+<!-- 🚗 Audi -->
+<div class="section">
+  <div class="card">
+    <img src="https://cdn.pixabay.com/photo/2016/11/18/17/20/audi-1835519_1280.jpg">
+    <h1>Audi RS7 Sportback</h1>
+    <p class="price">$140,000</p>
 
-  <button class="btn yellow" onclick="color('audi',0xffd000)">Yellow</button>
-  <button class="btn blue" onclick="color('audi',0x2b6cff)">Blue</button>
-  <button class="btn black" onclick="color('audi',0x111111)">Black</button>
-
-  <button class="buy" onclick="add('Audi RS7')">Add to cart</button>
+    <button class="buy" onclick="add('Audi RS7')">Add to cart</button>
+    <button class="tg" onclick="tg()">Telegram</button>
+    <button class="paypal" onclick="paypal()">PayPal</button>
+  </div>
 </div>
-
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 <script>
 
@@ -146,76 +178,17 @@ function add(item){
   document.getElementById("count").innerText = cart.length;
 }
 
-function checkout(){
+function tg(){
   let text = "Order:%0A" + cart.join("%0A");
   window.open("https://t.me/temanovikau?text=" + text, "_blank");
 }
 
-/* 🚗 SIMPLE BUT CLEAN 3D CAR STYLE */
-function createCar(id,color){
-
-  const scene = new THREE.Scene();
-
-  const camera = new THREE.PerspectiveCamera(70,1,0.1,1000);
-  camera.position.z = 5;
-
-  const renderer = new THREE.WebGLRenderer({alpha:true});
-  renderer.setSize(320,240);
-  document.getElementById(id).appendChild(renderer.domElement);
-
-  const light = new THREE.AmbientLight(0xffffff, 1);
-  scene.add(light);
-
-  const dir = new THREE.DirectionalLight(0xffffff, 0.5);
-  dir.position.set(5,5,5);
-  scene.add(dir);
-
-  // car body (stable model)
-  const body = new THREE.Mesh(
-    new THREE.BoxGeometry(2.5,0.6,1.2),
-    new THREE.MeshStandardMaterial({
-      color: color,
-      roughness: 0.4,
-      metalness: 0.6
-    })
-  );
-
-  const top = new THREE.Mesh(
-    THREE.BoxGeometry ? new THREE.BoxGeometry(1.2,0.5,1) : new THREE.BoxGeometry(),
-    new THREE.MeshStandardMaterial({
-      color: 0x222222,
-      roughness: 0.2,
-      metalness: 0.8
-    })
-  );
-
-  top.position.y = 0.5;
-
-  scene.add(body);
-  scene.add(top);
-
-  function animate(){
-    requestAnimationFrame(animate);
-    body.rotation.y += 0.01;
-    top.rotation.y += 0.01;
-    renderer.render(scene,camera);
-  }
-
-  animate();
-
-  return {body,top,scene};
+function paypal(){
+  window.open("https://www.paypal.com/checkoutnow", "_blank");
 }
 
-/* create cars */
-let bmw = createCar("bmw",0xffd000);
-let merc = createCar("merc",0x333333);
-let audi = createCar("audi",0x2b6cff);
-
-/* change color */
-function color(id,c){
-  let obj = id==="bmw"?bmw:id==="merc"?merc:audi;
-
-  obj.body.material.color.setHex(c);
+function checkout(){
+  tg();
 }
 
 </script>
