@@ -1,98 +1,115 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <title>Мой магазин</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #1e1e2f, #2b2b45);
-      color: white;
-      text-align: center;
-    }
+<meta charset="UTF-8">
+<title>3D Магазин</title>
 
-    header {
-      padding: 40px;
-      background: rgba(0,0,0,0.3);
-    }
+<style>
+body {
+  margin: 0;
+  background: #0a0a0a;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
 
-    h1 {
-      font-size: 40px;
-      margin: 0;
-    }
+header {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+}
 
-    .container {
-      margin-top: 40px;
-    }
+h1 {
+  color: #ffd000;
+  margin: 0;
+}
 
-    .card {
-      background: white;
-      color: black;
-      width: 300px;
-      margin: 20px auto;
-      padding: 20px;
-      border-radius: 15px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-    }
+p {
+  opacity: 0.7;
+}
 
-    .price {
-      font-size: 22px;
-      color: green;
-      font-weight: bold;
-    }
+button {
+  margin-top: 10px;
+  padding: 12px 18px;
+  border: none;
+  background: #ffd000;
+  color: black;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
 
-    button {
-      margin-top: 15px;
-      padding: 10px 20px;
-      border: none;
-      border-radius: 10px;
-      background: #ff4d4d;
-      color: white;
-      cursor: pointer;
-      font-size: 16px;
-    }
+button:hover {
+  transform: scale(1.05);
+}
 
-    button:hover {
-      background: #ff1a1a;
-    }
-
-    footer {
-      margin-top: 50px;
-      padding: 20px;
-      opacity: 0.7;
-    }
-  </style>
+#canvas-container {
+  width: 100vw;
+  height: 100vh;
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h1>🛍 Мой магазин</h1>
-  <p>Лучшие товары по лучшим ценам</p>
+  <h1>⚡ 3D Shop</h1>
+  <p>Минимализм • Стиль • Будущее</p>
+  <button onclick="openTG()">Перейти в Telegram</button>
 </header>
 
-<div class="container">
+<div id="canvas-container"></div>
 
-  <div class="card">
-    <h2>🔥 Товар 1</h2>
-    <p class="price">50 zł</p>
-    <p>Крутой товар для тебя</p>
-    <button>Купить</button>
-  </div>
+<!-- Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-  <div class="card">
-    <h2>⚡ Товар 2</h2>
-    <p class="price">99 zł</p>
-    <p>Ещё более мощный товар</p>
-    <button>Купить</button>
-  </div>
+<script>
+// сцена
+const scene = new THREE.Scene();
 
-</div>
+// камера
+const camera = new THREE.PerspectiveCamera(
+  75,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  1000
+);
+camera.position.z = 3;
 
-<footer>
-  📩 Напиши мне в Telegram для заказа
-</footer>
+// рендер
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.getElementById("canvas-container").appendChild(renderer.domElement);
+
+// 3D объект (куб)
+const geometry = new THREE.BoxGeometry();
+const material = new THREE.MeshBasicMaterial({ color: 0xffd000, wireframe: true });
+const cube = new THREE.Mesh(geometry, material);
+scene.add(cube);
+
+// анимация
+function animate() {
+  requestAnimationFrame(animate);
+  cube.rotation.x += 0.01;
+  cube.rotation.y += 0.01;
+  renderer.render(scene, camera);
+}
+animate();
+
+// адаптация
+window.addEventListener("resize", () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Telegram
+function openTG() {
+  window.open("https://t.me/temanovikau", "_blank");
+}
+</script>
 
 </body>
 </html>
