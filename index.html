@@ -2,52 +2,72 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>3D Магазин</title>
+<title>3D Car Showroom</title>
 
 <style>
 body {
   margin: 0;
   background: #0a0a0a;
   color: white;
-  font-family: Arial, sans-serif;
-  overflow: hidden;
+  font-family: Arial;
 }
 
 header {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  z-index: 10;
+  text-align: center;
+  padding: 20px;
+  border-bottom: 1px solid #222;
 }
 
 h1 {
   color: #ffd000;
-  margin: 0;
 }
 
-p {
-  opacity: 0.7;
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 30px;
+}
+
+.card {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 15px;
+  padding: 15px;
+}
+
+.canvas {
+  width: 100%;
+  height: 240px;
+  border-radius: 10px;
+  background: #000;
+}
+
+.price {
+  color: #ffd000;
+  font-weight: bold;
 }
 
 button {
+  width: 100%;
+  padding: 10px;
   margin-top: 10px;
-  padding: 12px 18px;
   border: none;
+  border-radius: 10px;
   background: #ffd000;
   color: black;
   font-weight: bold;
-  border-radius: 10px;
   cursor: pointer;
-  transition: 0.3s;
 }
 
-button:hover {
-  transform: scale(1.05);
-}
-
-#canvas-container {
-  width: 100vw;
-  height: 100vh;
+.cart {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  background: #111;
+  border: 1px solid #ffd000;
+  padding: 10px;
+  border-radius: 10px;
 }
 </style>
 </head>
@@ -55,60 +75,114 @@ button:hover {
 <body>
 
 <header>
-  <h1>⚡ 3D Shop</h1>
-  <p>Минимализм • Стиль • Будущее</p>
-  <button onclick="openTG()">Перейти в Telegram</button>
+<h1>🚗 3D Car Showroom</h1>
+<p>3D Printed Style Models</p>
 </header>
 
-<div id="canvas-container"></div>
+<div class="cart">
+🛒 <span id="count">0</span>
+<button onclick="checkout()">Telegram</button>
+</div>
 
-<!-- Three.js -->
+<div class="container">
+
+  <div class="card">
+    <div class="canvas" id="c1"></div>
+    <h3>BMW M5 (3D Print)</h3>
+    <p class="price">120 000 zł</p>
+    <button onclick="add('BMW M5')">В корзину</button>
+  </div>
+
+  <div class="card">
+    <div class="canvas" id="c2"></div>
+    <h3>Mercedes AMG GT</h3>
+    <p class="price">150 000 zł</p>
+    <button onclick="add('Mercedes AMG GT')">В корзину</button>
+  </div>
+
+  <div class="card">
+    <div class="canvas" id="c3"></div>
+    <h3>Audi RS7</h3>
+    <p class="price">140 000 zł</p>
+    <button onclick="add('Audi RS7')">В корзину</button>
+  </div>
+
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 <script>
-// сцена
-const scene = new THREE.Scene();
 
-// камера
-const camera = new THREE.PerspectiveCamera(
-  75,
-  window.innerWidth / window.innerHeight,
-  0.1,
-  1000
-);
-camera.position.z = 3;
+let cart = [];
 
-// рендер
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
-document.getElementById("canvas-container").appendChild(renderer.domElement);
-
-// 3D объект (куб)
-const geometry = new THREE.BoxGeometry();
-const material = new THREE.MeshBasicMaterial({ color: 0xffd000, wireframe: true });
-const cube = new THREE.Mesh(geometry, material);
-scene.add(cube);
-
-// анимация
-function animate() {
-  requestAnimationFrame(animate);
-  cube.rotation.x += 0.01;
-  cube.rotation.y += 0.01;
-  renderer.render(scene, camera);
+function add(item){
+  cart.push(item);
+  document.getElementById("count").innerText = cart.length;
 }
-animate();
 
-// адаптация
-window.addEventListener("resize", () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
-
-// Telegram
-function openTG() {
-  window.open("https://t.me/temanovikau", "_blank");
+function checkout(){
+  let text = "Заказ:%0A" + cart.join("%0A");
+  window.open("https://t.me/temanovikau?text=" + text, "_blank");
 }
+
+/* 🎨 REALISTIC 3D PRINT STYLE */
+
+function makeCar(id, color){
+  const scene = new THREE.Scene();
+
+  const camera = new THREE.PerspectiveCamera(70,1,0.1,1000);
+  camera.position.z = 4;
+
+  const renderer = new THREE.WebGLRenderer({alpha:true, antialias:true});
+  renderer.setSize(300,240);
+  document.getElementById(id).appendChild(renderer.domElement);
+
+  // LIGHT (важно для 3D print эффекта)
+  const light = new THREE.AmbientLight(0xffffff, 1);
+  scene.add(light);
+
+  const dirLight = new THREE.DirectionalLight(0xffffff, 0.5);
+  dirLight.position.set(5,5,5);
+  scene.add(dirLight);
+
+  // car body (реалистичная форма)
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(2,0.5,1),
+    new THREE.MeshStandardMaterial({
+      color: color,
+      roughness: 1,   // 👉 матовый (как 3D печать)
+      metalness: 0
+    })
+  );
+
+  const top = new THREE.Mesh(
+    new THREE.BoxGeometry(1,0.4,0.8),
+    new THREE.MeshStandardMaterial({
+      color: color,
+      roughness: 1,
+      metalness: 0
+    })
+  );
+
+  top.position.y = 0.4;
+
+  scene.add(body);
+  scene.add(top);
+
+  function animate(){
+    requestAnimationFrame(animate);
+    body.rotation.y += 0.01;
+    top.rotation.y += 0.01;
+    renderer.render(scene,camera);
+  }
+
+  animate();
+}
+
+makeCar("c1", 0xffd000); // BMW
+makeCar("c2", 0x444444); // Mercedes
+makeCar("c3", 0x2222ff); // Audi
+
 </script>
 
 </body>
