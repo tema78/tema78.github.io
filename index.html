@@ -1,11 +1,98 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-  <title>Магазин</title>
+  <meta charset="UTF-8">
+  <title>Мой магазин</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2b2b45);
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      padding: 40px;
+      background: rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      font-size: 40px;
+      margin: 0;
+    }
+
+    .container {
+      margin-top: 40px;
+    }
+
+    .card {
+      background: white;
+      color: black;
+      width: 300px;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .price {
+      font-size: 22px;
+      color: green;
+      font-weight: bold;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #ff4d4d;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #ff1a1a;
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 20px;
+      opacity: 0.7;
+    }
+  </style>
 </head>
+
 <body>
-  <h1>Мой магазин</h1>
-  <p>🔥 Товар 1 — 50 zł</p>
-  <p>📩 Пиши в Telegram</p>
+
+<header>
+  <h1>🛍 Мой магазин</h1>
+  <p>Лучшие товары по лучшим ценам</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>🔥 Товар 1</h2>
+    <p class="price">50 zł</p>
+    <p>Крутой товар для тебя</p>
+    <button>Купить</button>
+  </div>
+
+  <div class="card">
+    <h2>⚡ Товар 2</h2>
+    <p class="price">99 zł</p>
+    <p>Ещё более мощный товар</p>
+    <button>Купить</button>
+  </div>
+
+</div>
+
+<footer>
+  📩 Напиши мне в Telegram для заказа
+</footer>
+
 </body>
 </html>
